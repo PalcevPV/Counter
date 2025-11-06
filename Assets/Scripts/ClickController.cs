@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ClickController : MonoBehaviour
 {
-    public event Action OnClick;
+    public event Action Clicked;
 
     void Update()
     {
@@ -14,7 +14,7 @@ public class ClickController : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            OnClick?.Invoke();
+            Clicked?.Invoke();
         }
     }
 }

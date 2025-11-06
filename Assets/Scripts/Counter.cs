@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
-using TMPro;
 using UnityEngine;
 
 public class Counter : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI _text;
+    public event Action<int> CountChanged;
+
     [SerializeField] private ClickController clickController;
 
     private bool _isCounting = true;
@@ -13,17 +14,16 @@ public class Counter : MonoBehaviour
 
     private void Start()
     {
-        _text.text = "";
         StartCoroutine(Count());
     }
     private void OnEnable()
     {
-        clickController.OnClick += ToggleCounting;
+        clickController.Clicked += ToggleCounting;
     }
 
     private void OnDisable()
     {
-        clickController.OnClick -= ToggleCounting;
+        clickController.Clicked -= ToggleCounting;
     }
 
     private IEnumerator Count(float delay = 0.5f)
@@ -36,16 +36,11 @@ public class Counter : MonoBehaviour
             if (_isCounting == true)
             {
                 _currentCount += _counterStep;
-                DisplayCount(_currentCount);
+                CountChanged?.Invoke(_currentCount);
             }
 
             yield return wait;
         }
-    }
-
-    private void DisplayCount(int count)
-    {
-        _text.text = count.ToString();
     }
 
     private void StartCounter()
