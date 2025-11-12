@@ -4,26 +4,27 @@ using UnityEngine;
 
 public class Counter : MonoBehaviour
 {
-    public event Action<int> CountChanged;
-
-    [SerializeField] private ClickController clickController;
+    [SerializeField] private ClickHandler clickHandler;
 
     private bool _isCounting = true;
     private int _currentCount = 0;
     private int _counterStep = 1;
+    private Coroutine _coroutine;
+
+    public event Action<int> CountChanged;
 
     private void Start()
     {
-        StartCoroutine(Count());
+        _coroutine = StartCoroutine(Count());
     }
     private void OnEnable()
     {
-        clickController.Clicked += ToggleCounting;
+        clickHandler.Clicked += ToggleCounting;
     }
 
     private void OnDisable()
     {
-        clickController.Clicked -= ToggleCounting;
+        clickHandler.Clicked -= ToggleCounting;
     }
 
     private IEnumerator Count(float delay = 0.5f)
@@ -45,11 +46,13 @@ public class Counter : MonoBehaviour
 
     private void StartCounter()
     {
+        _coroutine = StartCoroutine(Count());
         _isCounting = true;
     }
 
     private void StopCounter()
     {
+        StopCoroutine(_coroutine);
         _isCounting = false;
     }
 

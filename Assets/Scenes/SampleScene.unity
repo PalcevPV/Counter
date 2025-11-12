@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 626415006}
   - component: {fileID: 626415005}
   - component: {fileID: 626415008}
+  - component: {fileID: 626415009}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -428,8 +429,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d318ff6882b72344bd7902e8305371f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _text: {fileID: 626415006}
-  clickController: {fileID: 626415008}
+  clickHandler: {fileID: 626415008}
 --- !u!114 &626415006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -541,6 +541,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcf35e5593a2ed548ba0c23213f3b293, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &626415009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 626415003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be5795cf6beaf9745b243954639882aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _text: {fileID: 626415006}
+  _counter: {fileID: 626415005}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
